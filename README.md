@@ -6,9 +6,9 @@ de la carpeta [`mockup/`](mockup/index.html) (se adjunta el original para compar
 
 ## Integrantes
 
-- _Nombre del integrante 1_
-- _Nombre del integrante 2_
-- _(completar con todos los integrantes del equipo)_
+- Heily Yohana Rios Ayala
+- Maria Paz Puerta Acevedo
+
 
 ## Cómo ejecutarlo
 
