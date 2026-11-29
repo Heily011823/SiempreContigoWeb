@@ -11,6 +11,16 @@ export class Datos {
   ]);
   readonly proximaCita = computed(() => this.citas().find((c) => c.estado === 'Próxima'));
 
+  agregarCita(cita: Cita): void {
+    this.citas.update((lista) => [...lista, cita]);
+  }
+
+  eliminarCita(indice: number): void {
+    this.citas.update((lista) =>
+      lista.filter((_, i) => i !== indice)
+    );
+  }
+
   readonly medicamentos = signal<Medicamento[]>([
     { id: 1, nombre: 'Acetaminofén', frecuencia: 'Cada 8 horas', inicio: '2026-09-05', fin: '2026-09-10', dosis: '1 tableta', tomado: false },
     { id: 2, nombre: 'Losartán', frecuencia: 'Cada 12 horas', inicio: '2026-09-05', fin: '2026-09-20', dosis: '1 tableta', tomado: false },

@@ -1,8 +1,100 @@
 <h2 class="titulo-seccion">Mis citas</h2>
-<p class="descripcion-seccion">Aquí puedes consultar todas tus citas médicas programadas.</p>
+<p class="descripcion-seccion">
+  Aquí puedes consultar y administrar tus citas médicas programadas.
+</p>
 
 <section class="panel" aria-labelledby="titulo-citas">
-  <h3 id="titulo-citas">Citas programadas</h3>
+  <div class="titulo-panel">
+    <h3 id="titulo-citas">Citas programadas</h3>
+
+    <div class="acciones">
+      <button
+        type="button"
+        (click)="alternarFormulario()"
+        [attr.aria-expanded]="formularioAbierto()"
+      >
+        {{ formularioAbierto() ? 'Cancelar' : '+ Agregar' }}
+      </button>
+    </div>
+  </div>
+
+  <p class="mensaje-ok" role="status" [hidden]="!aviso()">
+    {{ aviso() }}
+  </p>
+
+  @if (formularioAbierto()) {
+    <form
+      class="form-fila"
+      [formGroup]="form"
+      (ngSubmit)="guardar()"
+      novalidate
+    >
+      <div class="campo">
+        <label for="medico">Médico</label>
+        <input
+          id="medico"
+          type="text"
+          formControlName="medico"
+          placeholder="Nombre del médico"
+          [class.invalido]="invalido('medico')"
+        />
+
+        @if (invalido('medico')) {
+          <small class="error">
+            Escribe el nombre del médico (mínimo 3 letras).
+          </small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="especialidad">Especialidad</label>
+        <input
+          id="especialidad"
+          type="text"
+          formControlName="especialidad"
+          placeholder="Especialidad médica"
+          [class.invalido]="invalido('especialidad')"
+        />
+
+        @if (invalido('especialidad')) {
+          <small class="error">Indica la especialidad.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha</label>
+        <input
+          id="fecha"
+          type="date"
+          formControlName="fecha"
+          [class.invalido]="invalido('fecha')"
+        />
+
+        @if (invalido('fecha')) {
+          <small class="error">Elige la fecha de la cita.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="hora">Hora</label>
+        <input
+          id="hora"
+          type="time"
+          formControlName="hora"
+          [class.invalido]="invalido('hora')"
+        />
+
+        @if (invalido('hora')) {
+          <small class="error">Elige la hora de la cita.</small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">
+        Guardar
+      </button>
+    </form>
+  }
+
   <div class="tabla-contenedor">
     <table>
       <thead>
@@ -12,20 +104,39 @@
           <th scope="col">Fecha</th>
           <th scope="col">Hora</th>
           <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
         </tr>
       </thead>
+
       <tbody>
-        @for (cita of datos.citas(); track cita.medico) {
+        @for (cita of datos.citas(); track $index) {
           <tr>
             <td>{{ cita.medico }}</td>
             <td>{{ cita.especialidad }}</td>
-            <td>{{ cita.fecha }}</td>
+            <td>{{ formatearFecha(cita.fecha) }}</td>
             <td>{{ cita.hora }}</td>
             <td>
-              <span class="insignia" [class.proxima]="cita.estado === 'Próxima'" [class.realizada]="cita.estado === 'Realizada'">
+              <span
+                class="insignia"
+                [class.proxima]="cita.estado === 'Próxima'"
+                [class.realizada]="cita.estado === 'Realizada'"
+              >
                 {{ cita.estado }}
               </span>
             </td>
+            <td>
+              <button
+                type="button"
+                class="peligro"
+                (click)="eliminarCita($index)"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">No hay citas registradas.</td>
           </tr>
         }
       </tbody>
