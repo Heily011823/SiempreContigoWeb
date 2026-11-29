@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { invitadoGuard, sesionGuard } from './guards/sesion-guard';
+import { cuidadorGuard, invitadoGuard, sesionGuard } from './guards/sesion-guard';
 
 export const routes: Routes = [
   {
@@ -24,6 +24,12 @@ export const routes: Routes = [
         pathMatch: 'full',
         title: 'Siempre Contigo - Inicio',
         loadComponent: () => import('./paginas/inicio/inicio').then((m) => m.Inicio),
+      },
+      {
+        path: 'seguimiento',
+        title: 'Siempre Contigo - Seguimiento',
+        canActivate: [cuidadorGuard],
+        loadComponent: () => import('./paginas/seguimiento/seguimiento').then((m) => m.Seguimiento),
       },
       {
         path: 'citas',

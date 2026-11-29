@@ -1,13 +1,27 @@
+export type Rol = 'adulto' | 'cuidador';
+
 export interface Usuario {
   nombre: string;
   correo: string;
   claveHash: string;
+  rol: Rol;
+  /** Solo adultos mayores: código que el cuidador usa para vincularse. */
+  codigo?: string;
+  /** Solo cuidadores: correo del adulto mayor que cuidan. */
+  adultoCorreo?: string;
 }
 
 export interface DatosRegistro {
   nombre: string;
   correo: string;
   clave: string;
+  rol: Rol;
+}
+
+/** Ubicación compartida por un adulto mayor (o enviada con una alerta de emergencia). */
+export interface PuntoUbicacion extends Coordenadas {
+  fecha: string;
+  alerta?: boolean;
 }
 
 export interface Cita {

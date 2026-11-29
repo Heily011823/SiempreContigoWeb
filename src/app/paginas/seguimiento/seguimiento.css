@@ -1,0 +1,31 @@
+.mapa {
+  height: 18rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.8rem;
+  z-index: 0;
+}
+
+.recorrido {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.paso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-bottom: 1px solid #d5eef3;
+  padding: 0.6rem 0.2rem;
+  cursor: pointer;
+}
+
+.alerta {
+  color: #b5200d;
+  font-weight: bold;
+}

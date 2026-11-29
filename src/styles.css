@@ -267,3 +267,20 @@ th {
   gap: 0.5rem;
   font-size: 0.9rem;
 }
+
+.campo-rol {
+  border: 1px solid var(--color-azul, #55aee6);
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 0.8rem;
+}
+.campo-rol legend {
+  font-weight: bold;
+  padding: 0 0.3rem;
+}
+.campo-rol label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}

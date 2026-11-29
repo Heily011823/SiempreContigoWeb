@@ -4,6 +4,12 @@
     <h1 id="titulo-registro">Crear cuenta</h1>
 
     <form class="formulario" [formGroup]="form" (ngSubmit)="registrar()" novalidate>
+      <fieldset class="campo-rol">
+        <legend>¿Cómo vas a usar Siempre Contigo?</legend>
+        <label><input type="radio" value="adulto" formControlName="rol" /> Soy adulto mayor</label>
+        <label><input type="radio" value="cuidador" formControlName="rol" /> Soy cuidador</label>
+      </fieldset>
+
       <div class="campo">
         <label for="nombre">Nombre completo</label>
         <input id="nombre" type="text" autocomplete="name" formControlName="nombre" [class.invalido]="invalido('nombre')" />

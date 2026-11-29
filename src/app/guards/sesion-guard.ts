@@ -13,3 +13,9 @@ export const invitadoGuard: CanActivateFn = () => {
   const auth = inject(Auth);
   return auth.estaAutenticado() ? inject(Router).createUrlTree(['/']) : true;
 };
+
+/** Solo los cuidadores pueden entrar a la página de seguimiento. */
+export const cuidadorGuard: CanActivateFn = () => {
+  const auth = inject(Auth);
+  return auth.rol() === 'cuidador' ? true : inject(Router).createUrlTree(['/']);
+};

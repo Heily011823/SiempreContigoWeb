@@ -67,10 +67,23 @@
   </article>
 
   <div class="ancho-total">
+    @if (esAdulto) {
+      <app-tarjeta-compartir />
+    } @else {
+      <article class="tarjeta">
+        <h3>Seguimiento de tu adulto mayor</h3>
+        <p>Consulta dónde está y dónde ha estado.</p>
+        <a routerLink="/seguimiento">Ir a Seguimiento</a>
+      </article>
+    }
+  </div>
+
+  <div class="ancho-total">
     <app-tarjeta-ubicacion />
   </div>
 </section>
 
+@if (esAdulto) {
 <section class="emergencia">
   <button type="button" class="btn-emergencia" [class.presionado]="alertaEnviada()" (click)="pedirAyuda()">
     <img src="images/Emergencia.png" alt="" />
@@ -80,8 +93,7 @@
     </span>
   </button>
   <p class="aviso" role="status" aria-live="polite">
-    @if (alertaEnviada()) {
-      Alerta de emergencia enviada al cuidador.
-    }
+    {{ mensajeAlerta() }}
   </p>
 </section>
+}

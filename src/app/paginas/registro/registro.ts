@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { Rol } from '../../modelos/modelos';
 import { Auth } from '../../servicios/auth';
 
 function clavesIguales(grupo: AbstractControl): ValidationErrors | null {
@@ -25,6 +26,7 @@ export class Registro {
   protected readonly form = this.fb.nonNullable.group(
     {
       nombre: ['', [Validators.required, Validators.minLength(3)]],
+      rol: ['adulto' as Rol, Validators.required],
       correo: ['', [Validators.required, Validators.email]],
       clave: ['', [Validators.required, Validators.minLength(8)]],
       confirmar: ['', Validators.required],
@@ -37,9 +39,9 @@ export class Registro {
       this.form.markAllAsTouched();
       return;
     }
-    const { nombre, correo, clave } = this.form.getRawValue();
+    const { nombre, correo, clave, rol } = this.form.getRawValue();
     this.enviando.set(true);
-    const creado = await this.auth.registrar({ nombre, correo, clave });
+    const creado = await this.auth.registrar({ nombre, correo, clave, rol });
     this.enviando.set(false);
     if (!creado) {
       this.error.set('Ya existe un usuario con ese correo.');

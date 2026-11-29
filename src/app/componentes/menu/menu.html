@@ -7,7 +7,7 @@
   </div>
 
   <nav class="menu" aria-label="Menú principal">
-    @for (opcion of opciones; track opcion.ruta) {
+    @for (opcion of opciones(); track opcion.ruta) {
       <a
         class="menu-item"
         [routerLink]="opcion.ruta"

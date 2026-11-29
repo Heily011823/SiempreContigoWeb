@@ -1,0 +1,22 @@
+<section class="tarjeta" aria-labelledby="titulo-compartir">
+  <h3 id="titulo-compartir">Compartir mi ubicación con mi cuidador</h3>
+  <p>Así tu cuidador puede saber dónde estás y dónde has estado, y llegar a ayudarte si lo necesitas.</p>
+
+  <p class="codigo">
+    Tu código para el cuidador: <strong>{{ usuario()?.codigo }}</strong>
+  </p>
+
+  <p class="estado" aria-live="polite">
+    @if (rastreo.error()) {
+      <span class="mensaje-error" role="alert">{{ rastreo.error() }}</span>
+    } @else if (rastreo.compartiendo()) {
+      Tu ubicación se está compartiendo.
+    } @else {
+      Tu ubicación no se está compartiendo.
+    }
+  </p>
+
+  <button type="button" (click)="alternar()">
+    {{ rastreo.compartiendo() ? 'Dejar de compartir' : 'Compartir mi ubicación' }}
+  </button>
+</section>

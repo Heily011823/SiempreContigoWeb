@@ -1,0 +1,23 @@
+.tarjeta {
+  background: #fff;
+  border-radius: 0.4rem;
+  padding: 0.8rem 1rem 1rem;
+  border: 2px solid var(--color-azul);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+}
+
+h3 {
+  font-size: 1rem;
+  color: #55aee6;
+  margin-bottom: 0.5rem;
+}
+
+.codigo,
+.estado {
+  margin: 0.6rem 0;
+}
+
+.codigo strong {
+  letter-spacing: 0.15em;
+  font-size: 1.2rem;
+}

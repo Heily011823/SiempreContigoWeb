@@ -1,0 +1,56 @@
+<h2 class="titulo-seccion">Seguimiento</h2>
+
+@if (auth.adultoVinculado(); as adulto) {
+  <p class="descripcion-seccion">
+    Aquí ves dónde está <strong>{{ adulto.nombre }}</strong> y dónde ha estado, para saber que se encuentra bien.
+  </p>
+
+  <section class="panel">
+    <div #mapa class="mapa" role="img" [attr.aria-label]="'Mapa con las ubicaciones de ' + adulto.nombre"></div>
+
+    @if (ultimo(); as u) {
+      <p aria-live="polite">
+        Última ubicación: <strong>{{ u.fecha | date: 'dd/MM/yyyy, h:mm a' }}</strong>
+        @if (u.alerta) { <span class="alerta">· Alerta de emergencia</span> }
+      </p>
+    } @else {
+      <p>Aún no hay ubicaciones. Pídele a {{ adulto.nombre }} que active «Compartir mi ubicación» en su Inicio.</p>
+    }
+
+    <button type="button" class="secundario" (click)="desvincular()">Dejar de seguir a {{ adulto.nombre }}</button>
+  </section>
+
+  @if (recorrido().length > 0) {
+    <section class="panel">
+      <h3>Dónde ha estado (últimos puntos)</h3>
+      <ul class="recorrido">
+        @for (r of recorrido(); track r.punto.fecha) {
+          <li>
+            <button type="button" class="paso" (click)="centrar(r.punto)">
+              <strong>{{ r.punto.fecha | date: 'dd/MM, h:mm a' }}</strong>
+              @if (r.punto.alerta) { <span class="alerta">Emergencia</span> }
+              <span>Cerca de {{ r.cerca.sede.nombre }} ({{ r.cerca.km.toFixed(1) }} km)</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+} @else {
+  <p class="descripcion-seccion">Para ver la ubicación de tu adulto mayor, vincúlate con el código que aparece en su Inicio.</p>
+  <section class="panel">
+    <form class="form-fila" [formGroup]="form" (ngSubmit)="vincular()" novalidate>
+      <div class="campo">
+        <label for="codigo">Código del adulto mayor</label>
+        <input id="codigo" type="text" maxlength="6" autocomplete="off" formControlName="codigo" />
+        @if (form.controls.codigo.invalid && form.controls.codigo.touched) {
+          <small class="error">El código tiene 6 caracteres.</small>
+        }
+      </div>
+      <button type="submit" [disabled]="form.invalid">Vincular</button>
+    </form>
+    @if (error()) {
+      <p class="mensaje-error" role="alert">{{ error() }}</p>
+    }
+  </section>
+}

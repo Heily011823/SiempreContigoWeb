@@ -27,6 +27,23 @@ export class Geolocalizacion {
     });
   }
 
+  /** Sigue la posición mientras la app esté abierta. Devuelve el id para detenerla (null si no hay soporte). */
+  vigilar(alPunto: (c: Coordenadas) => void, alError: (t: TipoErrorGeo) => void): number | null {
+    if (!('geolocation' in navigator)) {
+      alError('sin-soporte');
+      return null;
+    }
+    return navigator.geolocation.watchPosition(
+      (p) => alPunto({ lat: p.coords.latitude, lng: p.coords.longitude }),
+      (e) => alError(this.traducirError(e)),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
+    );
+  }
+
+  detener(id: number): void {
+    navigator.geolocation.clearWatch(id);
+  }
+
   sedeMasCercana(origen: Coordenadas): SedeCercana {
     return SEDES.map((sede) => ({ sede, km: this.distanciaKm(origen, sede) })).reduce((a, b) =>
       b.km < a.km ? b : a,

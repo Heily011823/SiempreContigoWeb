@@ -22,6 +22,8 @@ ng build         # compilación de producción en dist/
 
 Para entrar: primero crea una cuenta en `/registro` (los usuarios se guardan en `localStorage`).
 
+Probar los dos perfiles: en una pestaña registra un **adulto mayor** y activa «Compartir mi ubicación»; en otra pestaña del mismo navegador registra un **cuidador**, entra a *Seguimiento* y escribe el código del adulto. La sesión se guarda por pestaña (`sessionStorage`) y las ubicaciones en `localStorage`, por eso funciona solo en el mismo navegador (sin servidor).
+
 ## Requisitos implementados
 
 | Requisito | Dónde está |
@@ -32,6 +34,10 @@ Para entrar: primero crea una cuenta en `/registro` (los usuarios se guardan en 
 | Formulario de registro (Reactive Forms) | `paginas/registro`; guarda con `servicios/auth.ts` |
 | Formulario de login + sesión + guard + cerrar sesión | `paginas/login`, `servicios/auth.ts`, `guards/sesion-guard.ts`, botón en el menú |
 | Cookies (guardar, leer, eliminar) y banner | `servicios/cookies.ts`, `componentes/banner-cookies`; recordar correo (`login`) y tamaño de texto (`servicios/preferencias.ts`); "Gestionar cookies" en el pie |
+| Dos perfiles: adulto mayor y cuidador | Se elige en `paginas/registro`; el rol se guarda en `servicios/auth.ts`; el menú cambia según el rol (`componentes/menu`) |
+| Vincular cuidador con adulto mayor | El adulto tiene un código (Inicio, `componentes/tarjeta-compartir`); el cuidador lo escribe en `paginas/seguimiento` |
+| Compartir ubicación y ver dónde ha estado el adulto mayor | `servicios/rastreo.ts` + `servicios/geolocalizacion.ts` (`vigilar`); mapa y recorrido en `paginas/seguimiento` (ruta protegida con `cuidadorGuard`) |
+| Botón de emergencia con ubicación | `paginas/inicio` → `Rastreo.alertar()`; el cuidador ve la alerta en Seguimiento |
 | Geolocalización con mapa y manejo de errores | `servicios/geolocalizacion.ts`, `componentes/tarjeta-ubicacion` (tarjeta de Inicio, Leaflet) |
 | Diseño responsive (menú hamburguesa) | `componentes/menu/menu.css`, `componentes/barra-superior`, `styles.css` |
 | Drag and drop | `paginas/recordatorios` (Angular CDK; también botones como alternativa táctil/teclado) |
