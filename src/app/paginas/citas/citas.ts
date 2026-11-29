@@ -74,4 +74,22 @@ export class Citas {
 
     return `${diaSemana.charAt(0).toUpperCase() + diaSemana.slice(1)}, ${resto}`;
   }
+
+  protected formatearHora(hora: string): string {
+    if (!hora) {
+      return '';
+    }
+
+    const [horas, minutos] = hora.split(':').map(Number);
+
+    if (isNaN(horas) || isNaN(minutos)) {
+      return hora;
+    }
+
+    const periodo = horas >= 12 ? 'p. m.' : 'a. m.';
+    const hora12 = horas % 12 || 12;
+
+    return `${hora12}:${String(minutos).padStart(2, '0')} ${periodo}`;
+  }
+  
 }

@@ -16,14 +16,14 @@
     <form class="form-fila" [formGroup]="form" (ngSubmit)="guardar()" novalidate>
       <div class="campo">
         <label for="nombre">Nombre</label>
-        <input id="nombre" type="text" formControlName="nombre" [class.invalido]="invalido('nombre')" />
+        <input id="nombre" type="text" formControlName="nombre" [class.invalido]="invalido('nombre')"  placeholder = "Dolex"/>
         @if (invalido('nombre')) {
           <small class="error">Escribe el nombre (mínimo 3 letras).</small>
         }
       </div>
       <div class="campo">
         <label for="frecuencia">¿Cada cuánto?</label>
-        <input id="frecuencia" type="text" formControlName="frecuencia" [class.invalido]="invalido('frecuencia')" />
+        <input id="frecuencia" type="text" formControlName="frecuencia" [class.invalido]="invalido('frecuencia')" placeholder="Cada 8 horas"/>
         @if (invalido('frecuencia')) {
           <small class="error">Indica la frecuencia.</small>
         }
@@ -47,7 +47,7 @@
       </div>
       <div class="campo">
         <label for="dosis">Dosis</label>
-        <input id="dosis" type="text" formControlName="dosis" [class.invalido]="invalido('dosis')" />
+        <input id="dosis" type="text" formControlName="dosis" [class.invalido]="invalido('dosis')" placeholder="1 tableta" />
         @if (invalido('dosis')) {
           <small class="error">Indica la dosis.</small>
         }

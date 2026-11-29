@@ -53,4 +53,21 @@ export class Recordatorios {
   private guardarLista(id: string, lista: Recordatorio[]): void {
     (id === 'pendientes' ? this.datos.pendientes : this.datos.hechos).set(lista);
   }
+
+  protected formatearHora(hora: string): string {
+    if (!hora) {
+      return '';
+    }
+
+    const [horas, minutos] = hora.split(':').map(Number);
+
+    if (isNaN(horas) || isNaN(minutos)) {
+      return hora;
+    }
+
+    const periodo = horas >= 12 ? 'p. m.' : 'a. m.';
+    const hora12 = horas % 12 || 12;
+
+    return `${hora12}:${String(minutos).padStart(2, '0')} ${periodo}`;
+  }
 }

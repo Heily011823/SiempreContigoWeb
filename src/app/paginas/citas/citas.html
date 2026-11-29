@@ -35,7 +35,7 @@
           id="medico"
           type="text"
           formControlName="medico"
-          placeholder="Nombre del médico"
+          placeholder="Dra. Maria"
           [class.invalido]="invalido('medico')"
         />
 
@@ -52,7 +52,7 @@
           id="especialidad"
           type="text"
           formControlName="especialidad"
-          placeholder="Especialidad médica"
+          placeholder="Optometría"
           [class.invalido]="invalido('especialidad')"
         />
 
@@ -114,7 +114,7 @@
             <td>{{ cita.medico }}</td>
             <td>{{ cita.especialidad }}</td>
             <td>{{ formatearFecha(cita.fecha) }}</td>
-            <td>{{ cita.hora }}</td>
+            <td>{{ formatearHora(cita.hora) }}</td>
             <td>
               <span
                 class="insignia"

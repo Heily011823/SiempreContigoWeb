@@ -7,7 +7,7 @@
   <form class="form-fila" [formGroup]="form" (ngSubmit)="agregar()" novalidate>
     <div class="campo">
       <label for="texto">Nuevo recordatorio</label>
-      <input id="texto" type="text" formControlName="texto" />
+      <input id="texto" type="text" formControlName="texto" placeholder="Tomar medicamentos"/>
       @if (form.controls.texto.invalid && form.controls.texto.touched) {
         <small class="error">Escribe al menos 3 letras.</small>
       }
@@ -29,6 +29,7 @@
         class="lista"
         cdkDropList
         id="pendientes"
+        [cdkDropListConnectedTo]="['pendientes', 'hechos']"
         [cdkDropListData]="datos.pendientes()"
         (cdkDropListDropped)="soltar($event)"
         aria-labelledby="titulo-pendientes"
@@ -37,7 +38,7 @@
           <div class="recordatorio" cdkDrag>
             <span class="asa" aria-hidden="true">⠿</span>
             <span class="texto">{{ r.texto }}</span>
-            <strong>{{ r.hora }}</strong>
+            <strong>{{ formatearHora(r.hora) }}</strong>
             <button type="button" class="secundario" (click)="mover(r, true)">Hecho</button>
           </div>
         } @empty {
@@ -52,6 +53,7 @@
         class="lista hechos"
         cdkDropList
         id="hechos"
+        [cdkDropListConnectedTo]="['pendientes', 'hechos']"
         [cdkDropListData]="datos.hechos()"
         (cdkDropListDropped)="soltar($event)"
         aria-labelledby="titulo-hechos"
@@ -60,7 +62,7 @@
           <div class="recordatorio" cdkDrag>
             <span class="asa" aria-hidden="true">⠿</span>
             <span class="texto">{{ r.texto }}</span>
-            <strong>{{ r.hora }}</strong>
+            <strong>{{ formatearHora(r.hora) }}</strong>
             <button type="button" class="secundario" (click)="mover(r, false)">Deshacer</button>
           </div>
         } @empty {
