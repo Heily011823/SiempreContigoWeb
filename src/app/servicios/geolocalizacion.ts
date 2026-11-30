@@ -3,14 +3,14 @@ import { Coordenadas, Sede, SedeCercana, TipoErrorGeo } from '../modelos/modelos
 
 export const CENTRO_MANIZALES: Coordenadas = { lat: 5.0689, lng: -75.5174 };
 
-/** Sedes de ejemplo (coordenadas aproximadas): ajústalas a las reales del proyecto. */
+/** Clínicas de Manizales donde el adulto mayor puede recibir atención. */
 export const SEDES: readonly Sede[] = [
-  { nombre: 'Sede Centro', lat: 5.0689, lng: -75.5174 },
-  { nombre: 'Sede Chipre', lat: 5.0615, lng: -75.53 },
-  { nombre: 'Sede Milán', lat: 5.053, lng: -75.485 },
-  { nombre: 'Sede Cable', lat: 5.069, lng: -75.495 },
+  { nombre: 'Clínica de La Presentación', lat: 5.06588, lng: -75.5017 },
+  { nombre: 'Hospital de Caldas (SES)', lat: 5.06295, lng: -75.50093 },
+  { nombre: 'Clínica Santillana', lat: 5.06056, lng: -75.49172 },
+  { nombre: 'Clínica Avidanti Manizales', lat: 5.0837, lng: -75.52602 },
+  { nombre: 'Hospital Santa Sofía de Caldas', lat: 5.05741, lng: -75.5299 },
 ];
-
 @Injectable({ providedIn: 'root' })
 export class Geolocalizacion {
   obtenerPosicion(): Promise<Coordenadas> {

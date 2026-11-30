@@ -45,5 +45,5 @@ Probar los dos perfiles: en una pestaña registra un **adulto mayor** y activa �
 
 ## Notas
 
-- Las sedes del mapa (`SEDES` en `servicios/geolocalizacion.ts`) son de ejemplo: cámbialas por las reales.
+-Las clínicas del mapa (SEDES en servicios/geolocalizacion.ts) son centros de atención reales de Manizales; la app muestra cuál le queda más cerca al usuario.
 - El clima usa la API pública Open-Meteo (`servicios/clima.ts`).
